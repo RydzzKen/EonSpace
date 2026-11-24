@@ -1,0 +1,65 @@
+import util from 'util';
+import syntaxError from 'syntax-error';
+
+const EXEC_TIMEOUT_MS = 10_000;
+
+function inspectOutput(value) {
+	if (value instanceof Error) return value.stack || value.message;
+	if (Buffer.isBuffer(value)) return `<Buffer ${value.length} bytes>`;
+	if (typeof value === 'string') return value;
+	return util.inspect(value, { depth: 2, showHidden: false, colors: false, maxArrayLength: 100, maxStringLength: 2000 });
+}
+
+function withTimeout(promise, ms) {
+	let timer;
+	const timeout = new Promise((_, reject) => {
+		timer = setTimeout(() => reject(new Error(`Timeout: eksekusi lebih dari ${ms}ms`)), ms);
+	});
+	return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
+export default {
+	command: ['eval'],
+	description: 'Jalanin kode JS langsung (owner only). /eval <kode> atau reply pesan berisi kode',
+	category: 'owner',
+	owner: true,
+
+	async run(ctx, { bot, plugins }) {
+		const inline = ctx.text;
+		const quoted = ctx.message.reply_to_message?.text;
+		const code = inline || quoted;
+
+		if (!code) {
+			return ctx.reply(`Contoh:\n${ctx.p}eval 1 + 1\n${ctx.p}eval return ctx.from.id\n\natau reply pesan berisi kode dengan ${ctx.p}eval`);
+		}
+
+		// cek syntax dulu, kasih pesan error yang jelas kalau ada typo
+		const err = syntaxError(code, 'eval', {
+			allowReturnOutsideFunction: true,
+			allowAwaitOutsideFunction: true,
+			sourceType: 'module',
+		});
+
+		let result;
+		try {
+			if (err) throw new Error(`SyntaxError: ${err.message} (line ${err.line}, col ${err.column})`);
+
+			const fn = new (Object.getPrototypeOf(async function () {}).constructor)(
+				'ctx', 'bot', 'plugins', 'require', 'process', code
+			);
+
+			result = await withTimeout(
+				fn(ctx, bot, plugins, (await import('module')).createRequire(import.meta.url), process),
+				EXEC_TIMEOUT_MS
+			);
+		} catch (e) {
+			result = e;
+		}
+
+		const output = inspectOutput(result ?? 'undefined');
+		const chunks = output.match(/[\s\S]{1,3500}/g) || ['undefined'];
+		for (const chunk of chunks) {
+			await ctx.reply('```\n' + chunk + '\n```', { parse_mode: 'Markdown' }).catch(() => ctx.reply(chunk));
+		}
+	},
+};

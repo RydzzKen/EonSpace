@@ -1,0 +1,91 @@
+import { exec as _exec } from 'child_process';
+import { promisify } from 'util';
+import { bq, esc } from '../../../lib/tele/ui.js';
+
+const execAsync = promisify(_exec);
+
+export default {
+    // Mendukung command /exec, /sh, /term, atau langsung mengetik awalan '$'
+    command: [/^\$(.+)/i, 'exec', 'sh', 'term'],
+    description: 'Menjalankan perintah terminal/shell server (Khusus Owner).',
+    category: 'owner',
+    owner: true, // dicek oleh router: hanya owner di config.js → owner yang boleh menjalankan shell
+
+    async run(ctx) {
+        const text = ctx.message?.text || '';
+        let cmdToRun = '';
+
+        // Cek apakah pesan diawali dengan simbol '$' atau perintah bot biasa (/exec)
+        if (text.startsWith('$')) {
+            cmdToRun = text.slice(1).trim();
+        } else {
+            const args = text.split(/\s+/).slice(1);
+            cmdToRun = args.join(' ').trim();
+        }
+
+        // Lapis kedua di luar flag `owner: true`: daftar owner diambil dari config.js (global.teleOwner).
+        // Kalau daftar kosong, akses ditolak untuk semua orang (bukan dibuka untuk semua orang).
+        const userId = String(ctx.from?.id ?? '');
+        if (!(global.teleOwner || []).includes(userId)) {
+            return ctx.reply(bq('❌ <b>Akses ditolak!</b> Perintah ini hanya dapat dijalankan oleh owner bot.'), { parse_mode: 'HTML' });
+        }
+
+        if (!cmdToRun) {
+            return ctx.reply(
+                bq(
+                    `<b>💻 SHELL TERMINAL EXECUTION</b>\n\n` +
+                    `Silakan masukkan perintah terminal yang ingin dijalankan!\n\n` +
+                    `<b>Contoh Penggunaan:</b>\n` +
+                    `• <code>$ ls -la</code>\n` +
+                    `• <code>/exec npm -v</code>`
+                ),
+                { parse_mode: 'HTML' }
+            );
+        }
+
+        const statusMsg = await ctx.reply('⏳ <i>Mengeksekusi perintah terminal...</i>', { parse_mode: 'HTML' });
+
+        try {
+            // Jalankan perintah shell dengan batas timeout 60 detik
+            const { stdout, stderr } = await execAsync(cmdToRun, { timeout: 60000 });
+
+            let output = '';
+            if (stdout && stdout.trim()) {
+                output += `<b>Stdout:</b>\n<pre>${esc(stdout.trim())}</pre>\n`;
+            }
+            if (stderr && stderr.trim()) {
+                output += `<b>Stderr:</b>\n<pre>${esc(stderr.trim())}</pre>`;
+            }
+
+            if (!output) {
+                output = '<i>Perintah berhasil dieksekusi tanpa menghasilkan output.</i>';
+            }
+
+            // Hapus pesan loading
+            await ctx.telegram.deleteMessage(ctx.chat.id, statusMsg.message_id).catch(() => {});
+
+            // Kirim hasil terminal
+            return ctx.reply(
+                bq(
+                    `💻 <b>TERMINAL RESULT</b>\n` +
+                    `⚙️ <b>Cmd:</b> <code>${esc(cmdToRun)}</code>\n\n` +
+                    output
+                ),
+                { parse_mode: 'HTML' }
+            );
+
+        } catch (e) {
+            console.error('[Exec Plugin Error]:', e);
+            await ctx.telegram.deleteMessage(ctx.chat.id, statusMsg.message_id).catch(() => {});
+            
+            return ctx.reply(
+                bq(
+                    `❌ <b>Gagal Mengeksekusi Perintah:</b>\n` +
+                    `⚙️ <b>Cmd:</b> <code>${esc(cmdToRun)}</code>\n\n` +
+                    `<pre>${esc(e.message || String(e))}</pre>`
+                ),
+                { parse_mode: 'HTML' }
+            );
+        }
+    }
+};

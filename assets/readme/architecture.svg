@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="archTitle archDesc">
+  <title id="archTitle">Alur command EonSpace: update Telegram, dispatcher, registry, output</title>
+  <desc id="archDesc">Diagram alur: update dari Telegram diparse oleh dispatcher yang memeriksa akses, cooldown, dan limit, lalu menjalankan command dari registry berisi tool bawaan dan plugin. Tombol panel memakai callback query untuk mengedit pesan yang sama.</desc>
+
+  <defs>
+    <radialGradient id="archGlow" cx="0.88" cy="0" r="0.7">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="archDots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="1.2" fill="#22D3EE" opacity="0.09"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="420" rx="28" fill="#06090E"/>
+  <rect width="1200" height="420" rx="28" fill="url(#archDots)"/>
+  <rect width="1200" height="420" rx="28" fill="url(#archGlow)"/>
+  <rect x="0.5" y="0.5" width="1199" height="419" rx="27.5" fill="none" stroke="#16222E"/>
+
+  <text x="64" y="52" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" letter-spacing="3" fill="#22D3EE">CARA KERJA</text>
+  <text x="64" y="96" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="31" font-weight="700" fill="#E6EDF3">Satu registry. Satu dispatcher. Semua command.</text>
+  <text x="64" y="126" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" fill="#8A9AAB">Tool bawaan diprioritaskan; plugin Telegram melengkapi kategori yang sama.</text>
+
+  <!-- stage 1 -->
+  <g id="stage-update">
+    <rect x="64" y="150" width="236" height="150" rx="14" fill="#0A0F16" stroke="#1B2733"/>
+    <text x="82" y="178" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="16" font-weight="600" letter-spacing="1.4" fill="#22D3EE">01 · UPDATE</text>
+    <text x="82" y="214" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="22" fill="#E6EDF3">/play lagu</text>
+    <text x="82" y="242" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" fill="#8A9AAB">dari chat pribadi / grup</text>
+    <text x="82" y="272" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" fill="#64748B">teks · caption · callback</text>
+  </g>
+
+  <!-- stage 2 -->
+  <g id="stage-dispatcher">
+    <rect x="328" y="150" width="248" height="150" rx="14" fill="#0A0F16" stroke="#1B2733"/>
+    <text x="346" y="178" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="16" font-weight="600" letter-spacing="1.4" fill="#22D3EE">02 · DISPATCHER</text>
+    <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" fill="#D6E4EE">
+      <circle cx="352" cy="205" r="3" fill="#22D3EE"/>
+      <text x="364" y="211">prefix / dan alias</text>
+      <circle cx="352" cy="229" r="3" fill="#22D3EE"/>
+      <text x="364" y="235">owner · ban · mode</text>
+      <circle cx="352" cy="253" r="3" fill="#22D3EE"/>
+      <text x="364" y="259">cooldown 3 detik</text>
+      <circle cx="352" cy="277" r="3" fill="#22D3EE"/>
+      <text x="364" y="283">limit per user</text>
+    </g>
+  </g>
+
+  <!-- stage 3 -->
+  <g id="stage-registry">
+    <rect x="604" y="150" width="280" height="150" rx="14" fill="#0A0F16" stroke="#1B2733"/>
+    <text x="622" y="178" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="16" font-weight="600" letter-spacing="1.4" fill="#22D3EE">03 · REGISTRY</text>
+    <rect x="622" y="190" width="244" height="38" rx="8" fill="#0B1219" stroke="#1E3440"/>
+    <text x="636" y="215" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="15.5" fill="#67E8F9">tools/ · 9 bawaan</text>
+    <rect x="622" y="234" width="244" height="38" rx="8" fill="#0B1219" stroke="#1E3440"/>
+    <text x="636" y="259" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="15" fill="#7DD3FC">plugins/tele · 90 plugin</text>
+    <text x="622" y="290" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" fill="#8A9AAB">nama sama → tool bawaan menang</text>
+  </g>
+
+  <!-- stage 4 -->
+  <g id="stage-output">
+    <rect x="912" y="150" width="224" height="150" rx="14" fill="#0A0F16" stroke="#1B2733"/>
+    <text x="930" y="178" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="16" font-weight="600" letter-spacing="1.4" fill="#22D3EE">04 · OUTPUT</text>
+    <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" fill="#D6E4EE">
+      <text x="930" y="211">panel &amp; media</text>
+      <text x="930" y="239">file dan teks</text>
+      <text x="930" y="267">rich → fallback HTML</text>
+    </g>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#3E5364" stroke-width="1.4" fill="none">
+    <path d="M302 225 H322"/>
+    <path d="M318 220 L324 225 L318 230"/>
+    <path d="M578 225 H598"/>
+    <path d="M594 220 L600 225 L594 230"/>
+    <path d="M884 225 H906"/>
+    <path d="M900 220 L906 225 L900 230"/>
+  </g>
+
+  <!-- callback loop: edit in place -->
+  <g fill="none" stroke="#34D399" stroke-width="1.4" stroke-dasharray="5 6" opacity="0.8">
+    <path d="M1024 300 V330 H452 V306"/>
+    <path d="M447 312 L452 306 L457 312"/>
+  </g>
+  <text x="735" y="354" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" fill="#8A9AAB">callback: caption diedit di pesan yang sama, bukan pesan baru</text>
+
+  <text x="64" y="394" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" fill="#64748B">232 command · 1 registry · tool bawaan + plugin</text>
+  <text x="1136" y="394" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" fill="#64748B">prefix default / · bisa diganti owner</text>
+</svg>

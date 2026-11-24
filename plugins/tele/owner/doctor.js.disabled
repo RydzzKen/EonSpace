@@ -1,0 +1,53 @@
+import os from 'os';
+import path from 'path';
+import { TXT, panel, stack, bq, esc } from '../../../lib/tele/ui.js';
+import { runDoctor } from '../../../core/doctor.js';
+import { getLoadReport } from '../../../core/tele/plugins.js';
+import { healthSnapshot } from '../../../lib/health.js';
+import { dirSize, ROOT } from '../../../lib/files.js';
+import { dataDir } from '../../../lib/tele/db.js';
+import { pendingCount } from '../../../lib/tele/reminders.js';
+import { fmtBytes, fmtUptime } from '../../../lib/format.js';
+
+const ICON = { ok: '✅', warn: '⚠️', error: '❌' };
+const lagText = (ms) => (ms === null ? '-' : `${ms} ms`);
+
+export default {
+	command: ['doctor', 'health', 'cekbot'],
+	description: 'Periksa kesehatan bot: konfigurasi, plugin, memori, dan koneksi Telegram',
+	category: 'owner',
+	owner: true,
+	cooldown: 5,
+
+	async run(ctx, { bot }) {
+		const started = Date.now();
+		const me = await ctx.telegram.getMe().catch(() => null);
+		const apiMs = Date.now() - started;
+
+		const checks = runDoctor();
+		const report = getLoadReport();
+		const h = healthSnapshot();
+
+		const configLines = checks.map((c) => `${ICON[c.level]} <b>${esc(c.name)}</b>${c.detail ? `: ${esc(c.detail)}` : ''}`);
+		const failed = report.failed.slice(0, 5).map((f) => `❌ <code>${esc(f.file)}</code>: ${esc(f.error)}`);
+		const warned = report.warnings.slice(0, 5).map((w) => `⚠️ <code>${esc(w.file)}</code>: ${esc(w.text)}`);
+
+		await ctx.reply(
+			stack(
+				panel('🩺', 'KESEHATAN BOT', [
+					['Telegram', me ? `@${esc(me.username)} • respon <code>${apiMs} ms</code>` : '❌ tidak bisa dihubungi'],
+					['Uptime', esc(fmtUptime(h.uptime))],
+					['RAM', `<code>${fmtBytes(h.rss)}</code> (heap ${fmtBytes(h.heapUsed)} / ${fmtBytes(h.heapTotal)})`],
+					['Event loop', `rata-rata <code>${lagText(h.lagMean)}</code> • p99 <code>${lagText(h.lagP99)}</code> • maks <code>${lagText(h.lagMax)}</code>`],
+					['Data', `<code>${fmtBytes(dirSize(dataDir()))}</code> • pengingat tertunda ${pendingCount()}`],
+					['Folder tmp', `<code>${fmtBytes(dirSize(path.join(ROOT, 'tmp')))}</code>`],
+					['Server', `Node ${esc(process.version)} • ${os.cpus().length} core • beban ${os.loadavg()[0].toFixed(2)}`],
+				]),
+				bq(`<b>🧩 PLUGIN</b>\n${report.loaded} dimuat dari ${report.total} file • ${bot.context.registry.size} command • ${report.failed.length} gagal • ${report.warnings.length} peringatan`),
+				(failed.length || warned.length) && bq([...failed, ...warned].join('\n'), { expandable: true }),
+				bq(`<b>⚙️ KONFIGURASI</b>\n${configLines.join('\n')}`, { expandable: true })
+			),
+			TXT
+		);
+	},
+};
