@@ -87,7 +87,7 @@ function getCategories() {
 const catOf = (key) => getCategories().find((c) => c.key === key);
 
 // ---------- Teks biasa (tanpa tabel, biar tidak berantakan di HP) ----------
-const fieldLines = (rows) =>
+export const fieldLines = (rows) =>
   rows.map(([label, value]) => `<b>${esc(label)}</b>: ${esc(value)}`).join('\n');
 
 const cmdLines = (rows) =>
@@ -118,8 +118,8 @@ const systemRows = () => [
   ['Uptime', `${Math.floor(process.uptime() / 60)}m`],
 ];
 
-const header = (title) => `<b>『 ✦ ${esc(title)} ✦ 』</b>\n${LINE}`;
-const section = (title) => `<b>『 ${esc(title)} 』</b>`;
+export const header = (title) => `<b>『 ✦ ${esc(title)} ✦ 』</b>\n${LINE}`;
+export const section = (title) => `<b>『 ${esc(title)} 』</b>`;
 
 // ---------- Halaman utama ----------
 function mainHtml(ctx) {
@@ -336,6 +336,6 @@ export const mainRich = (ctx) => mainHtml(ctx);
 export const helpRich = helpHtml();
 export const meRich = (ctx) => meHtml(ctx);
 export const mainKbCompat = mainKb;
-export { getCategories, registryEntries, sendRich, editRich, LINE, esc };
+export { getCategories, registryEntries, sendRich, editRich, sendMenu, show, LINE, esc };
 export const head = (t) => `<b>『 ${t} 』</b>\n${LINE}`;
 export const sub = (t) => `<b>」 ${t} 「</b>`;

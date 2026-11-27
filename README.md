@@ -17,7 +17,7 @@ Panel `/menu` mengirim satu pesan berisi banner, profil, dan tombol kategori. Pi
 
 | Kategori | Contoh command | Kegunaan |
 | --- | --- | --- |
-| **Main** | `/menu` `/help` `/ping` `/me` `/id` | Panel utama dan info bot |
+| **Main** | `/menu` `/help` `/info` `/ping` `/me` `/id` | Panel utama dan info bot |
 | **AI** | `/ai` `/claude` | Tanya jawab AI |
 | **Downloader** | `/tiktok` `/ig` `/fb` `/twitter` `/play` `/spotify` `/mediafire` | Unduh video, foto, dan audio |
 | **Search** | `/pin` | Cari gambar Pinterest dan album |

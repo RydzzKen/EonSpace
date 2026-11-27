@@ -17,7 +17,13 @@ const pickQuote = () => {
 	const { quotes } = menuSettings();
 	return quotes[Math.floor(Math.random() * quotes.length)];
 };
-const linkRow = () => [btn.url(tag('Telegram'), config.telegram, 'primary'), btn.url(tag('Instagram'), config.instagram, 'danger')];
+const linkRow = () => {
+	const links = [
+		config.telegram && btn.url(tag('Telegram'), config.telegram, 'primary'),
+		config.instagram && btn.url(tag('Instagram'), config.instagram, 'danger'),
+	].filter(Boolean);
+	return links;
+};
 
 function mainRows(cats) {
 	const { columns } = menuSettings();
@@ -26,7 +32,7 @@ function mainRows(cats) {
 		...chunk(buttons, columns),
 		[btn.cb(tag('Info'), 'menuinfo', 'primary'), btn.cb(tag('Segarkan'), 'menurefresh', 'success')],
 		linkRow(),
-	];
+	].filter((row) => row.length);
 }
 
 export function mainPage(ctx, plugins) {
@@ -165,7 +171,7 @@ export function infoPage(ctx, plugins) {
 	return {
 		rich,
 		classic,
-		rows: [linkRow(), [btn.cb(tag('Menu Utama'), MAIN_ACTION, 'success')]],
+		rows: [linkRow(), [btn.cb(tag('Menu Utama'), MAIN_ACTION, 'success')]].filter((row) => row.length),
 		photo: settings.imageOnPages ? settings.image : null,
 		caption: tag(config.botName),
 	};

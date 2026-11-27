@@ -17,7 +17,7 @@ const config = {
 
 	botName: process.env.BOT_NAME || 'EonSpace',
 	author: process.env.BOT_AUTHOR || 'RydzzKen',
-	telegram: process.env.BOT_TELEGRAM || 'https://t.me/',
+	telegram: process.env.BOT_TELEGRAM || 'https://t.me/RydzzK',
 	instagram: process.env.BOT_INSTAGRAM || '',
 	watermark: process.env.BOT_WATERMARK || 'EonSpace',
 	timezone: process.env.BOT_TIMEZONE || 'Asia/Jakarta',

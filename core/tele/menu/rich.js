@@ -42,6 +42,20 @@ export async function loadPhoto(file) {
 
 const escAttr = (v) => esc(v).replace(/"/g, '&quot;');
 
+// Tombol inline wajib punya url atau callback_data. Tombol tanpa keduanya
+// (mis. url kosong karena env belum diisi) ditolak Telegram dengan
+// "Text buttons are not allowed in the inline keyboard", jadi buang di sini.
+export function validRows(rows = []) {
+	return (Array.isArray(rows) ? rows : [])
+		.map((row) => (Array.isArray(row) ? row.filter((b) => b && (b.url || b.callback_data)) : []))
+		.filter((row) => row.length);
+}
+
+const replyMarkup = (rows) => {
+	const inline_keyboard = validRows(rows);
+	return inline_keyboard.length ? { inline_keyboard } : undefined;
+};
+
 export function richTable(headers, rows) {
 	const head = `<tr>${headers.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>`;
 	const body = rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('');
@@ -53,8 +67,7 @@ export function richDetails(title, bodyHtml, { open = false } = {}) {
 }
 
 export function richButtons(rows, align = 'center') {
-	return rows
-		.filter((row) => row.length)
+	return validRows(rows)
 		.map((row) => {
 			const buttons = row
 				.map((b) => {
@@ -139,7 +152,7 @@ export async function sendPage(ctx, page, { replyTo } = {}) {
 		attempts.push(['rich', make(false)]);
 	}
 
-	const reply_markup = { inline_keyboard: page.rows };
+	const reply_markup = replyMarkup(page.rows);
 	if (photo) {
 		attempts.push([
 			'klasik+foto',
@@ -168,7 +181,7 @@ export async function editPage(ctx, page) {
 	const target = { chat_id: msg.chat.id, message_id: msg.message_id };
 	const mode = msg.rich_message ? 'rich' : msg.photo ? 'photo' : msg.text ? 'text' : 'rich';
 	const photo = page.photo && !state.editPhotoBroken ? await loadPhoto(page.photo) : null;
-	const reply_markup = { inline_keyboard: page.rows };
+	const reply_markup = replyMarkup(page.rows);
 
 	const attempts = [];
 

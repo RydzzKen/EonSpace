@@ -31,6 +31,7 @@ import setbanner from './tools/setbanner.js';
 import chatgpt from './tools/chatgpt.js';
 import claude from './tools/claude.js';
 import help from './tools/help.js';
+import info from './tools/info.js';
 import ping from './tools/ping.js';
 import me from './tools/me.js';
 
@@ -74,6 +75,7 @@ function applyLimit(tool) {
 const builtinTools = [
   start,
   help,
+  info,
   ping,
   me,
   pinsearch,

@@ -1,0 +1,62 @@
+{
+  "entries": [
+    {
+      "version": "2.4.1",
+      "date": "2026-11-27",
+      "changes": [
+        { "tag": "NEW", "text": "Command /info, /changelog, dan /update untuk info bot & riwayat versi" },
+        { "tag": "NEW", "text": "Halaman riwayat update dengan navigasi per 3 versi" },
+        { "tag": "FIX", "text": "Perbaikan tombol inline kosong yang bikin /owner error" },
+        { "tag": "FIX", "text": "Tampilan /info & /owner diseragamkan dengan menu utama" },
+        { "tag": "UPD", "text": "Tombol /owner dan riwayat update jadi grid 2" }
+      ]
+    },
+    {
+      "version": "2.4.0",
+      "date": "2026-11-27",
+      "changes": [
+        { "tag": "NEW", "text": "Kategori & fitur ENCRYPT" },
+        { "tag": "NEW", "text": "5 command baru di menu AI & MAKER" },
+        { "tag": "FIX", "text": "Perbaikan downloader media yang sempat error" },
+        { "tag": "UPD", "text": "Optimasi kecepatan respons menu" }
+      ]
+    },
+    {
+      "version": "2.3.0",
+      "date": "2026-11-15",
+      "changes": [
+        { "tag": "UPD", "text": "Pembaruan tampilan menu utama pakai tombol kategori" },
+        { "tag": "NEW", "text": "Sistem role (Owner & User)" }
+      ]
+    },
+    {
+      "version": "2.2.0",
+      "date": "2026-11-01",
+      "changes": [
+        { "tag": "NEW", "text": "Rilis fitur pencarian (SEARCH) & TOOLS" },
+        { "tag": "FIX", "text": "Perbaikan sistem command langsung di grup" }
+      ]
+    },
+    {
+      "version": "2.1.0",
+      "date": "2026-10-20",
+      "changes": [
+        { "tag": "NEW", "text": "Penambahan kategori INTERNET & pembuat stiker" },
+        { "tag": "UPD", "text": "Optimasi kecepatan respons menu utama" }
+      ]
+    },
+    {
+      "version": "2.0.0",
+      "date": "2026-10-10",
+      "changes": [
+        { "tag": "UPD", "text": "Perombakan desain UI bot EonSpace" },
+        { "tag": "NEW", "text": "Penambahan puluhan command dasar" }
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-10-01",
+      "changes": [{ "tag": "NEW", "text": "Rilis perdana bot EonSpace" }]
+    }
+  ]
+}
