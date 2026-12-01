@@ -13,6 +13,8 @@ Group=%RUN_USER%
 WorkingDirectory=%APP_DIR%
 EnvironmentFile=/etc/eonspace/eonspace.env
 Environment=NODE_ENV=production
+# Paksa IPv4: di mesin dengan IPv6 tanpa rute, auto-selection Node bikin ETIMEDOUT.
+Environment="NODE_OPTIONS=--dns-result-order=ipv4first --no-network-family-autoselection"
 ExecStart=%NODE_BIN% %APP_DIR%/bot.js
 
 # Restart otomatis kalau crash / jaringan putus
